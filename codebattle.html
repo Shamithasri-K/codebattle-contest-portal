@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeBattle - Contest Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #17191F;
+            color: #E8EAF0;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #22252D;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #353943;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+
+        .logo span {
+            color: #FF8C32;
+        }
+
+        nav a {
+            color: #B6BBC6;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #FF8C32;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            color: #FFFFFF;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #FF8C32;
+        }
+
+        .hero p {
+            color: #AEB4C0;
+            font-size: 16px;
+        }
+
+        .tagline {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 7px 15px;
+            background-color: #30343E;
+            color: #B9F227;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 20px auto 50px;
+        }
+
+        .card {
+            background-color: #22252D;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #353943;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #FF9B45;
+            margin-bottom: 8px;
+            font-size: 23px;
+        }
+
+        .card .description {
+            color: #AEB4C0;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #E8EAF0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #444957;
+            border-radius: 6px;
+            background-color: #30343E;
+            color: #FFFFFF;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #FF8C32;
+        }
+
+        select option {
+            background-color: #30343E;
+            color: #FFFFFF;
+        }
+
+        .error {
+            color: #FF7070;
+            font-size: 12px;
+            margin-top: 7px;
+            display: block;
+        }
+
+        /* Button */
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #FF8C32;
+            color: #17191F;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background-color: #FFAA62;
+        }
+
+        /* Success Message */
+        #successMessage {
+            display: none;
+            background-color: #293820;
+            color: #B9F227;
+            border: 1px solid #59752C;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Participants Section */
+        .participants-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .count {
+            background-color: #30343E;
+            color: #B9F227;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #30343E;
+            color: #FF9B45;
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #353943;
+            color: #D4D7DE;
+            font-size: 13px;
+        }
+
+        tr:hover td {
+            background-color: #292D36;
+        }
+
+        .delete-btn {
+            background-color: #B93636;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #E04B4B;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #AEB4C0;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #858B98;
+            font-size: 13px;
+            border-top: 1px solid #353943;
+        }
+
+        footer span {
+            color: #B9F227;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 12px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Code<span>Battle</span></div>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#register">Register</a>
+            <a href="#participants">Participants</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="tagline">CODING CONTEST 2026</div>
+
+        <h1>Compete. Code. <span>Conquer.</span></h1>
+
+        <p>One platform. Endless coding challenges.</p>
+    </section>
+
+    <div class="container">
+
+        <!-- Registration Form -->
+        <section class="card" id="register">
+
+            <h2>Contest Registration</h2>
+
+            <p class="description">
+                Enter your details and join the coding challenge.
+            </p>
+
+            <form id="registrationForm" novalidate>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                    >
+
+                    <small class="error" id="nameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">Programming Language</label>
+
+                    <select id="language">
+                        <option value="">Select your language</option>
+                        <option value="C">C</option>
+                        <option value="C++">C++</option>
+                        <option value="Python">Python</option>
+                        <option value="Java">Java</option>
+                        <option value="JavaScript">JavaScript</option>
+                    </select>
+
+                    <small class="error" id="languageError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Coding Experience</label>
+
+                    <select id="experience">
+                        <option value="">Select your experience</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+
+                    <small class="error" id="experienceError"></small>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Register for Contest →
+                </button>
+
+                <div id="successMessage">
+                    Registration successful! Welcome to CodeBattle.
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Participants List -->
+        <section class="card" id="participants">
+
+            <div class="participants-heading">
+                <div>
+                    <h2>Registered Participants</h2>
+                    <p class="description" style="margin-bottom: 0;">
+                        Check out the participants who joined the contest.
+                    </p>
+                </div>
+
+                <div class="count">
+                    Total: <span id="totalCount">0</span>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Name</th>
+                            <th>Language</th>
+                            <th>Experience</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="participantList">
+                    </tbody>
+                </table>
+
+                <p class="empty-message" id="emptyMessage">
+                    No participants registered yet.
+                </p>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        Built for coders, by coders. <span>© 2026 CodeBattle</span>
+    </footer>
+
+    <script>
+
+        // Array to store registered participants
+        let participants = [];
+
+        // Get form elements
+        const form = document.getElementById("registrationForm");
+
+        const nameInput = document.getElementById("name");
+        const languageInput = document.getElementById("language");
+        const experienceInput = document.getElementById("experience");
+
+        // Get error message elements
+        const nameError = document.getElementById("nameError");
+        const languageError = document.getElementById("languageError");
+        const experienceError = document.getElementById("experienceError");
+
+        // Form submission
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Clear previous errors
+            nameError.textContent = "";
+            languageError.textContent = "";
+            experienceError.textContent = "";
+
+            document.getElementById("successMessage").style.display = "none";
+
+            // Get input values
+            let name = nameInput.value.trim();
+            let language = languageInput.value;
+            let experience = experienceInput.value;
+
+            let isValid = true;
+
+            // Validate name
+            if (name === "") {
+                nameError.textContent = "Please enter your full name.";
+                isValid = false;
+            }
+            else if (!/^[a-zA-Z ]{3,}$/.test(name)) {
+                nameError.textContent = "Enter a valid name (at least 3 letters).";
+                isValid = false;
+            }
+
+            // Validate programming language
+            if (language === "") {
+                languageError.textContent = "Please select a programming language.";
+                isValid = false;
+            }
+
+            // Validate coding experience
+            if (experience === "") {
+                experienceError.textContent = "Please select your coding experience.";
+                isValid = false;
+            }
+
+            // Stop if any field is invalid
+            if (!isValid) {
+                return;
+            }
+
+            // Add participant to the array
+            let participant = {
+                name: name,
+                language: language,
+                experience: experience
+            };
+
+            participants.push(participant);
+
+            // Update participant table
+            displayParticipants();
+
+            // Show success message
+            document.getElementById("successMessage").style.display = "block";
+
+            // Reset form
+            form.reset();
+
+        });
+
+
+        // Function to display participants
+        function displayParticipants() {
+
+            let tableBody = document.getElementById("participantList");
+
+            let emptyMessage = document.getElementById("emptyMessage");
+
+            let totalCount = document.getElementById("totalCount");
+
+            // Clear existing table rows
+            tableBody.innerHTML = "";
+
+            // Update total count
+            totalCount.textContent = participants.length;
+
+            // Show empty message if no participants
+            if (participants.length === 0) {
+                emptyMessage.style.display = "block";
+            }
+            else {
+                emptyMessage.style.display = "none";
+            }
+
+            // Display each participant
+            for (let i = 0; i < participants.length; i++) {
+
+                let row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td>${participants[i].name}</td>
+                    <td>${participants[i].language}</td>
+                    <td>${participants[i].experience}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteParticipant(${i})">
+                            Delete
+                        </button>
+                    </td>
+                `;
+
+                tableBody.appendChild(row);
+
+            }
+
+        }
+
+
+        // Function to delete a participant
+        function deleteParticipant(index) {
+
+            participants.splice(index, 1);
+
+            displayParticipants();
+
+        }
+
+    </script>
+
+</body>
+</html>
